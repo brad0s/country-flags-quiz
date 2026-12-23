@@ -39,8 +39,8 @@
   { "code": "KM", "name": "Comoros", "altAnswers": [] },
   {
     "code": "CG",
-    "name": "Congo",
-    "altAnswers": ["the republic of the congo", "the congo republic", "Congo-Brazzaville"]
+    "name": "Republic of the Congo",
+    "altAnswers": ["Congo", "the republic of the congo", "the congo", "Congo-Brazzaville"]
   },
   { "code": "CR", "name": "Costa Rica", "altAnswers": [] },
   { "code": "HR", "name": "Croatia", "altAnswers": [] },
@@ -171,7 +171,7 @@
   {
     "code": "ST",
     "name": "Sao Tome and Principe",
-    "altAnswers": ["São Tomé and principe", "São Tomé and Príncipe", "Sao Tome", "São Tomé"]
+    "altAnswers": ["São Tomé and principe", "São Tomé and Príncipe"]
   },
   { "code": "SA", "name": "Saudi Arabia", "altAnswers": [] },
   { "code": "SN", "name": "Senegal", "altAnswers": [] },
@@ -198,7 +198,7 @@
   { "code": "TJ", "name": "Tajikistan", "altAnswers": [] },
   { "code": "TZ", "name": "Tanzania", "altAnswers": [] },
   { "code": "TH", "name": "Thailand", "altAnswers": [] },
-  { "code": "TL", "name": "Timor-Leste", "altAnswers": [] },
+  { "code": "TL", "name": "Timor-Leste", "altAnswers": ["Timor Leste"] },
   { "code": "TG", "name": "Togo", "altAnswers": [] },
   { "code": "TO", "name": "Tonga", "altAnswers": [] },
   { "code": "TT", "name": "Trinidad and Tobago", "altAnswers": [] },

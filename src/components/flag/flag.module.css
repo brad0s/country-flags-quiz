@@ -31,6 +31,10 @@
   border-color: green;
 }
 
+.card:has(.inputIncorrect) {
+  border-color: #b22222;
+}
+
 .image {
   max-width: 100%;
   width: 100%;
