@@ -79,7 +79,7 @@
   { "code": "GD", "name": "Grenada", "altAnswers": [] },
   { "code": "GT", "name": "Guatemala", "altAnswers": [] },
   { "code": "GN", "name": "Guinea", "altAnswers": [] },
-  { "code": "GW", "name": "Guinea-Bissau", "altAnswers": [] },
+  { "code": "GW", "name": "Guinea-Bissau", "altAnswers": ["guinea bissau"] },
   { "code": "GY", "name": "Guyana", "altAnswers": [] },
   { "code": "HT", "name": "Haiti", "altAnswers": [] },
   { "code": "HN", "name": "Honduras", "altAnswers": [] },
