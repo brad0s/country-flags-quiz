@@ -1,17 +1,20 @@
 import styles from './flags.module.css';
 import Flag from '../flag/Flag';
 import PropTypes from 'prop-types';
-import { useContext, useEffect, useRef } from 'react';
+import { useCallback, useContext, useEffect, useRef } from 'react';
 import { GameContext } from '../../context/GameContext';
 import { GameStatus } from '../../utils/helpers';
 
 const Flags = () => {
-  let { gameStatus, answers, setAnswers, countries } = useContext(GameContext);
-  let flagsRef = useRef(null);
+  const { gameStatus, setAnswers, countries } = useContext(GameContext);
+  const flagsRef = useRef(null);
 
-  const onInputAnswers = (item) => {
-    setAnswers([...answers, item]);
-  };
+  const onInputAnswers = useCallback(
+    (code) => {
+      setAnswers((answers) => (answers.includes(code) ? answers : [...answers, code]));
+    },
+    [setAnswers]
+  );
 
   useEffect(() => {
     if (gameStatus === GameStatus.PLAYING) {
@@ -28,6 +31,7 @@ const Flags = () => {
             code={country.code}
             name={country.name}
             altAnswers={country.altAnswers}
+            gameStatus={gameStatus}
             handleAnswers={onInputAnswers}
           />
         ))}
