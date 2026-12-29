@@ -1,47 +1,39 @@
 import PropTypes from 'prop-types';
 import styles from './flag.module.css';
-import { useState, useEffect, useContext } from 'react';
+import { memo, useState, useEffect } from 'react';
 import { GameStatus } from '../../utils/helpers';
-import { GameContext } from '../../context/GameContext';
+import FlagImage from './FlagImage';
 
-function Flag({ code, name, altAnswers, handleAnswers }) {
-  const { gameStatus } = useContext(GameContext);
+// Resolve the asset lookup once, rather than rebuilding it for every card render.
+const flagUrls = import.meta.glob('../../assets/flag-svgs/*.svg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
+function Flag({ code, name, altAnswers = [], gameStatus, handleAnswers }) {
   const [isCorrect, setIsCorrect] = useState(false);
   const [value, setValue] = useState('');
-  const acceptedAnswers = [name, ...altAnswers].filter(Boolean).join(', ');
+  const acceptedAnswers = [name, ...altAnswers].filter(Boolean);
   const cardCorrectClassName = isCorrect ? styles.cardCorrect : '';
   const inputIncorrectClassName = !isCorrect && value !== '' ? styles.inputIncorrect : '';
-  const imgUrl = new URL(`../../assets/flag-svgs/${code.toLowerCase()}.svg`, import.meta.url).href;
-
-  // useEffect(() => {
-  //   const dynamicSvgImport = async () => {
-  //     const svg = await import(`../../assets/flag-svgs/${code.toLowerCase()}.svg?react`);
-  //     console.log(svg.default);
-  //     // setFlagSvg(svg);
-  //   };
-  //   dynamicSvgImport();
-  // });
+  const imgUrl = flagUrls[`../../assets/flag-svgs/${code.toLowerCase()}.svg`];
 
   const handleInput = (e) => {
-    // console.log('flag input');
+    if (gameStatus !== GameStatus.PLAYING || isCorrect) return;
+
     setValue(e.target.value);
-    const inputValue = e.target.value.trim();
-    const acceptedValues = acceptedAnswers.toLowerCase().split(', ');
-    const match = acceptedValues.includes(inputValue.toLowerCase());
+    const inputValue = e.target.value.trim().toLowerCase();
+    const match = acceptedAnswers.some((answer) => answer.toLowerCase() === inputValue);
     if (match) {
       setIsCorrect(true);
       setValue(name);
+      handleAnswers(code);
       e.target.parentElement.nextElementSibling?.querySelector('input')?.focus();
     } else {
       setIsCorrect(false);
     }
   };
-
-  useEffect(() => {
-    if (isCorrect) {
-      handleAnswers(code);
-    }
-  }, [isCorrect]);
 
   useEffect(() => {
     if (gameStatus === GameStatus.PLAYING) {
@@ -53,19 +45,16 @@ function Flag({ code, name, altAnswers, handleAnswers }) {
   return (
     <>
       <div className={`${styles.card} ${cardCorrectClassName}`}>
-        <img
-          src={imgUrl}
-          className={styles.image}
-          alt='Country flag'
-        />
+        <FlagImage src={imgUrl} />
         <input
           className={`${styles.input} ${inputIncorrectClassName}`}
           type='text'
           tabIndex={isCorrect ? -1 : 0}
-          autoComplete='false'
-          autoCorrect='false'
-          spellCheck='true'
-          onInput={(e) => handleInput(e)}
+          autoComplete='off'
+          autoCorrect='off'
+          autoCapitalize='none'
+          spellCheck={true}
+          onInput={handleInput}
           disabled={gameStatus !== GameStatus.PLAYING || isCorrect}
           value={value}
         />
@@ -79,7 +68,8 @@ Flag.propTypes = {
   code: PropTypes.string.isRequired,
   name: PropTypes.string.isRequired,
   altAnswers: PropTypes.arrayOf(PropTypes.string),
-  handleAnswers: PropTypes.func,
+  gameStatus: PropTypes.oneOf(Object.values(GameStatus)).isRequired,
+  handleAnswers: PropTypes.func.isRequired,
 };
 
-export default Flag;
+export default memo(Flag);
